@@ -15,7 +15,7 @@ services:
       - key: TOOBIT_API_BASE_URL
         value: https://api.toobit.com
       - key: CORS_ORIGIN
-        sync: false
+        value: https://azizi117.github.io
   - type: web
     name: javana-web
     runtime: static
