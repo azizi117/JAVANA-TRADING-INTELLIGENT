@@ -14,7 +14,18 @@ const port = Number(process.env.PORT ?? 10000);
 const timeframes = ["1min", "5min", "15min", "30min", "1h", "4h", "1day"] as const;
 
 app.use(helmet());
-app.use(cors({ origin: (process.env.CORS_ORIGIN ?? "http://localhost:5173").split(",") }));
+const allowedOrigins = new Set([
+  "https://azizi117.github.io",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...(process.env.CORS_ORIGIN ?? "").split(",").map(value => value.trim()).filter(Boolean)
+]);
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error("Origin is not allowed by CORS"));
+  }
+}));
 app.use(express.json({ limit: "32kb" }));
 
 app.get("/api/health", async (_q, r) => {
@@ -23,9 +34,11 @@ app.get("/api/health", async (_q, r) => {
     try { await pool.query("SELECT 1"); database = "connected"; }
     catch { database = "unavailable"; }
   }
-  const healthy = database === "connected";
-  r.status(healthy ? 200 : 503).json({
-    ok: healthy,
+  const ready = database === "connected";
+  // Liveness must remain healthy while optional dependencies recover; report DB readiness separately.
+  r.status(200).json({
+    ok: true,
+    ready,
     service: "JAVANA TRADING INTELLIGENT",
     mode: "PAPER_ONLY",
     marketDataProvider: "TOOBIT_USDT_M_FUTURES",
