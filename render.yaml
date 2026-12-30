@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: javana-api
+    runtime: node
+    buildCommand: npm install && npm run build --workspace backend
+    startCommand: npm run start --workspace backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: javana-postgres
+          property: connectionString
+      - key: TOOBIT_API_BASE_URL
+        value: https://api.toobit.com
+      - key: CORS_ORIGIN
+        sync: false
+  - type: web
+    name: javana-web
+    runtime: static
+    buildCommand: npm install && npm run build --workspace frontend
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://javana-api.onrender.com/api
+databases:
+  - name: javana-postgres
+    databaseName: javana
+    user: javana

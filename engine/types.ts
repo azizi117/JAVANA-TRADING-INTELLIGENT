@@ -1,0 +1,4 @@
+export type Side="BUY"|"SELL"|"NEUTRAL";
+export interface Candle{time:number;open:number;high:number;low:number;close:number;volume:number}
+export interface StrategyResult{id:string;name:string;group:string;cluster:string;side:Side;available:boolean;reason:string;criticalBlocker?:boolean}
+export interface AnalysisResult{status:"APPROVED"|"NO TRADE"|"INSUFFICIENT DATA"|"REJECTED";symbol:string;timeframe:string;side:Side;score:number;confirmations:number;groupsConfirmed:number;entry?:number;stopLoss?:number;takeProfits?:number[];riskReward?:number;reasons:string[];strategies:StrategyResult[];evaluatedAt:string}

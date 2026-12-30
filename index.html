@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="JAVANA TRADING INTELLIGENT — سامانه هوشمند تحلیل بازار">
+<title>JAVANA TRADING INTELLIGENT</title>
+<style>
+:root{--bg:#090909;--panel:#11110f;--panel2:#171612;--line:#302b1d;--gold:#d9b45b;--gold2:#f2d98b;--muted:#9d998c;--txt:#f4f0e5;--green:#4bc48a;--red:#e56f6f;--blue:#86a9db;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -12%,#302711 0,transparent 36%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.side{background:#0d0d0b;border-left:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 24px;border-bottom:1px solid var(--line)}.logo{width:44px;height:44px;border:1px solid #79632e;border-radius:14px;background:linear-gradient(145deg,#3a2e12,#15120a);display:grid;place-items:center;color:var(--gold2);font-size:22px;font-weight:bold}.brand h1{font-size:14px;letter-spacing:1.1px;margin:0 0 5px}.brand small{font-size:10px;color:var(--gold);letter-spacing:1.5px}.nav-label{font-size:10px;color:#777265;margin:23px 10px 10px;letter-spacing:1.2px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;border:1px solid transparent;background:transparent;color:#b9b4a6;padding:12px;border-radius:12px;text-align:right;font-size:12px}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#211b0d,#17140d);border-color:#40351d;color:var(--gold2)}.nav .ico{width:20px;text-align:center;font-size:15px}.side-foot{margin-top:28px;padding:13px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:10px;line-height:1.9}.main{min-width:0;padding:24px clamp(14px,3vw,36px) 48px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--gold2);font-weight:500}.top-actions{display:flex;align-items:center;gap:9px}.status,.lang,.icon-btn{border:1px solid var(--line);background:#12110e;color:var(--txt);border-radius:11px;padding:9px 12px;font-size:11px}.status{color:#e9c76e}.dot{display:inline-block;width:7px;height:7px;background:#b98d36;border-radius:50%;margin-left:7px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:8px 0 20px;flex-wrap:wrap}.page-head h2{font-size:25px;margin:0 0 8px}.page-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.9}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:9px}.market-switch{display:flex;gap:7px;background:#11100d;border:1px solid var(--line);padding:5px;border-radius:13px}.market-switch button,.tf button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font-size:11px}.market-switch button.active,.tf button.active{background:#3a2e12;color:var(--gold2)}.grid{display:grid;gap:13px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.card{background:linear-gradient(145deg,#171611,#10100e);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:30px;height:30px;border-radius:10px;background:#282111;color:var(--gold);display:grid;place-items:center}.stat-value{font-size:22px;font-weight:bold;margin:15px 0 6px;letter-spacing:.3px}.stat-note{font-size:10px;color:#777265}.gold{color:var(--gold2)}.muted{color:var(--muted)}.main-grid{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}.card-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card-title h3{font-size:13px;margin:0}.tag{font-size:9px;border:1px solid var(--line);border-radius:20px;padding:6px 9px;color:var(--muted)}.chart-empty{height:255px;border:1px dashed #49402a;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:repeating-linear-gradient(0deg,transparent,transparent 47px,#ffffff05 48px),repeating-linear-gradient(90deg,transparent,transparent 74px,#ffffff04 75px)}.chart-empty strong{display:block;color:var(--gold2);font-size:13px;margin-bottom:9px}.chart-empty p{font-size:11px;line-height:1.9;color:var(--muted);max-width:340px;margin:0 auto}.tf{display:flex;gap:3px;flex-wrap:wrap}.tf button{padding:6px 9px;font-size:10px}.signal-empty{min-height:255px;display:grid;place-items:center;text-align:center}.signal-mark{width:52px;height:52px;margin:0 auto 13px;border:1px solid #4a3b1c;border-radius:17px;display:grid;place-items:center;color:var(--gold);font-size:22px}.signal-empty strong{font-size:13px}.signal-empty p{font-size:11px;line-height:1.9;color:var(--muted);max-width:260px}.notice{margin-top:14px;padding:12px 14px;border:1px solid #4a3b1c;background:#1c180e;border-radius:13px;color:#c7b98e;font-size:10px;line-height:1.9}.section{margin-top:15px}.section h3{font-size:13px;margin:0 0 12px}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.quick{display:flex;align-items:center;gap:12px}.quick .qicon{width:36px;height:36px;border-radius:12px;background:#211c10;color:var(--gold);display:grid;place-items:center}.quick b{font-size:11px;display:block;margin-bottom:5px}.quick small{font-size:10px;color:var(--muted)}.panel{display:none}.panel.active{display:block}.panel-card{margin-top:14px}.panel-intro{font-size:12px;line-height:2;color:var(--muted);max-width:780px}.rows{display:grid;gap:9px;margin-top:15px}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#12110e;font-size:11px}.rowitem span:last-child{color:var(--muted)}.emptybox{padding:35px 18px;text-align:center;border:1px dashed #49402a;border-radius:14px;color:var(--muted);font-size:11px;line-height:2}.emptybox b{display:block;color:var(--gold2);font-size:13px;margin-bottom:8px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:8px;font-size:11px;color:var(--muted)}.field select,.field input{background:#0d0d0b;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px;min-width:0}.toggle{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;font-size:11px}.toggle button{border:1px solid #514321;background:#241d0d;color:var(--gold2);border-radius:20px;padding:6px 11px;font-size:10px}.warning{border-color:#634d22;color:#d8c28c}.footer{margin-top:25px;text-align:center;color:#716d62;font-size:9px;line-height:1.9}.mobile-head{display:none}
+@media(max-width:1050px){.app{grid-template-columns:220px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.main-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.side{position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;height:auto;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--line);background:#0c0c0b}.brand,.nav-label,.side-foot{display:none}.nav{display:flex;justify-content:space-around;gap:3px}.nav button{display:grid;justify-items:center;gap:3px;padding:7px 5px;flex:1;font-size:8px;border-radius:9px}.nav .ico{font-size:15px}.main{padding:17px 12px 105px}.topbar{margin-bottom:18px}.page-head h2{font-size:21px}.stats{gap:8px}.card{padding:13px;border-radius:15px}.stat-value{font-size:18px}.quick-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.top-actions{gap:5px}.status,.lang{font-size:9px;padding:8px}.chart-empty{height:210px}}
+
+
+/* Return to the original dark-and-gold design; change only the page background to blue */
+:root{--bg:#071a3a}
+body{background:radial-gradient(ellipse at 82% -12%,#174b91 0,transparent 38%),linear-gradient(145deg,#09285a,#06142e 72%,#050d20);color:var(--txt)}
+
+/* Compact sizing: restore smaller typography and tighter panels */
+.page-head h2{font-size:21px}
+.page-head p,.crumb{font-size:11px}
+.card{padding:13px}
+.stat-top{font-size:10px}
+.stat-value{font-size:18px;margin:11px 0 5px}
+.card-title h3,.section h3{font-size:12px}
+.chart-empty{height:220px}
+.chart-empty strong,.signal-empty strong,.emptybox b{font-size:12px}
+.chart-empty p,.signal-empty p,.panel-intro{font-size:10px}
+.notice{padding:10px 12px;font-size:9px}
+.rowitem{padding:10px;font-size:10px}
+.emptybox{padding:27px 14px;font-size:10px}
+.quick .qicon{width:32px;height:32px}
+.quick b{font-size:10px}
+.quick small,.stat-note{font-size:9px}
+.nav button{font-size:11px;padding:10px}
+@media(max-width:700px){
+ .page-head h2{font-size:19px}
+ .card{padding:11px}
+ .stat-value{font-size:16px}
+ .chart-empty{height:190px}
+ .nav button{font-size:8px;padding:6px 4px}
+}
+
+</style>
+<style id="javana-intelligent-panels">#scanner .feed-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}#scanner .feed-row b{color:var(--gold2)}#scanner .feed-row span{overflow-wrap:anywhere}@media(max-width:700px){.nav{overflow-x:auto;justify-content:flex-start}.nav button{flex:0 0 70px}.side{overflow:hidden}.main{padding-bottom:110px}}</style></head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">J</div><div><h1>JAVANA TRADING</h1><small>INTELLIGENT</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-panel="dashboard"><span class="ico">◈</span><span data-fa="داشبورد" data-en="Dashboard">داشبورد</span></button>
+  <button data-panel="analysis"><span class="ico">⌁</span><span data-fa="تحلیل هوش مصنوعی" data-en="AI Analysis">تحلیل هوش مصنوعی</span></button>
+  <button data-panel="signals"><span class="ico">↗</span><span data-fa="سیگنال‌های زنده" data-en="Live Signals">سیگنال‌های زنده</span></button>
+  <button data-panel="scanner"><span class="ico">⌕</span><span>اسکن بازار</span></button>
+  <button data-panel="risk"><span class="ico">⬡</span><span>مدیریت ریسک</span></button>
+  <button data-panel="calendar"><span class="ico">▦</span><span>تقویم اقتصادی</span></button>
+  <button data-panel="strategies"><span class="ico">✧</span><span>مرکز استراتژی</span></button>
+  <button data-panel="history"><span class="ico">◷</span><span data-fa="تاریخچه سیگنال" data-en="Signal History">تاریخچه سیگنال</span></button>
+  <button data-panel="news"><span class="ico">▤</span><span data-fa="اخبار اقتصادی" data-en="Economic News">اخبار اقتصادی</span></button>
+  <button data-panel="performance"><span class="ico">▥</span><span data-fa="آمار عملکرد" data-en="Performance">آمار عملکرد</span></button>
+  <button data-panel="notifications"><span class="ico">♧</span><span data-fa="اعلان‌ها" data-en="Notifications">اعلان‌ها</span></button>
+  <button data-panel="settings"><span class="ico">⚙</span><span data-fa="تنظیمات" data-en="Settings">تنظیمات</span></button>
+  <button data-panel="monitor"><span class="ico">◎</span><span data-fa="مانیتورینگ سیستم" data-en="System Monitor">مانیتورینگ سیستم</span></button>
+  <button data-panel="admin"><span class="ico">♜</span><span data-fa="پنل مدیریت" data-en="Admin Control">پنل مدیریت</span></button>
+ </nav>
+ <div class="side-foot">هوشمندی در تحلیل، دقت در سیگنال<br>نسخه رابط کاربری — اتصال داده هنوز انجام نشده است.</div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb">JAVANA / <b id="crumb">داشبورد اصلی</b></div><div class="top-actions"><span class="status"><i class="dot"></i><span data-fa="داده بازار متصل نیست" data-en="Market data offline">داده بازار متصل نیست</span></span><button class="lang" id="langBtn">EN / فارسی</button></div></div>
+ <div class="page-head"><div><div class="eyebrow">ULTIMATE PRO • AI SIGNAL SYSTEM</div><h2 id="pageTitle">داشبورد اصلی</h2><p id="pageDesc">نمای کلی بازارهای کریپتو و فارکس، وضعیت سیستم و آخرین رویدادها.</p></div><div class="market-switch"><button class="active" data-market="crypto">CRYPTO</button><button data-market="forex">FOREX</button></div></div>
+ <section class="panel active" id="dashboard">
+  <div class="grid stats">
+   <article class="card"><div class="stat-top"><span data-fa="قیمت نماد منتخب" data-en="Selected instrument">قیمت نماد منتخب</span><span class="stat-icon">◆</span></div><div class="stat-value">—</div><div class="stat-note" data-fa="در انتظار اتصال منبع قیمت معتبر" data-en="Waiting for a verified price feed">در انتظار اتصال منبع قیمت معتبر</div></article>
+   <article class="card"><div class="stat-top"><span data-fa="وضعیت بازار" data-en="Market status">وضعیت بازار</span><span class="stat-icon">◉</span></div><div class="stat-value gold" data-fa="نامشخص" data-en="Unknown">نامشخص</div><div class="stat-note" data-fa="پس از اتصال داده نمایش داده می‌شود" data-en="Available after data connection">پس از اتصال داده نمایش داده می‌شود</div></article>
+   <article class="card"><div class="stat-top"><span data-fa="سیگنال امروز" data-en="Signals today">سیگنال امروز</span><span class="stat-icon">↗</span></div><div class="stat-value">—</div><div class="stat-note" data-fa="هنوز سیگنالی ثبت نشده" data-en="No signals recorded yet">هنوز سیگنالی ثبت نشده</div></article>
+   <article class="card"><div class="stat-top"><span data-fa="موتور هوش مصنوعی" data-en="AI engine">موتور هوش مصنوعی</span><span class="stat-icon">✧</span></div><div class="stat-value gold" data-fa="آماده اتصال" data-en="Awaiting setup">آماده اتصال</div><div class="stat-note" data-fa="تحلیل زنده هنوز فعال نیست" data-en="Live analysis is not active">تحلیل زنده هنوز فعال نیست</div></article>
+  </div>
+  <div class="grid main-grid">
+   <article class="card"><div class="card-title"><h3 data-fa="نمودار بازار" data-en="Market chart">نمودار بازار</h3><div class="tf"><button class="active">M1</button><button>M5</button><button>M15</button><button>M30</button><button>H1</button><button>H4</button><button>D1</button></div></div><div class="chart-empty" style="display:block;overflow:auto"><div><strong>Toobit · USDT-M Futures</strong><p id="feedSummary">در انتظار اجرای اولین اسکن زمان‌بندی‌شده</p><div id="marketList" class="rows"></div></div></div></article>
+   <article class="card"><div class="card-title"><h3 data-fa="آخرین سیگنال" data-en="Latest signal">آخرین سیگنال</h3><span class="tag">LIVE</span></div><div class="signal-empty"><div><div class="signal-mark">⌁</div><strong data-fa="هنوز سیگنالی صادر نشده" data-en="No signal generated">هنوز سیگنالی صادر نشده</strong><p data-fa="سیگنال فقط پس از دریافت داده واقعی و عبور از فیلترهای تحلیلی نمایش داده می‌شود." data-en="Signals appear only after verified market data passes the analysis filters.">سیگنال فقط پس از دریافت داده واقعی و عبور از فیلترهای تحلیلی نمایش داده می‌شود.</p></div></div></article>
+  </div>
+  <div class="notice" data-fa="حالت فعلی: پیش‌نمایش رابط کاربری. قیمت زنده، تحلیل AI، سیگنال و آمار عملکرد تا زمان اتصال سرویس‌های واقعی غیرفعال هستند." data-en="Current mode: UI preview. Live prices, AI analysis, signals and performance metrics remain inactive until real services are connected.">حالت فعلی: پیش‌نمایش رابط کاربری. قیمت زنده، تحلیل AI، سیگنال و آمار عملکرد تا زمان اتصال سرویس‌های واقعی غیرفعال هستند.</div>
+  <div class="section"><h3 data-fa="دسترسی سریع به پنل‌ها" data-en="Quick access">دسترسی سریع به پنل‌ها</h3><div class="grid quick-grid">
+   <div class="card quick"><span class="qicon">⌁</span><div><b data-fa="تحلیل هوش مصنوعی" data-en="AI Analysis">تحلیل هوش مصنوعی</b><small data-fa="روند، حمایت و مقاومت، چند تایم‌فریم" data-en="Trend, levels and multi-timeframe">روند، حمایت و مقاومت، چند تایم‌فریم</small></div></div>
+   <div class="card quick"><span class="qicon">♧</span><div><b data-fa="اعلان‌ها" data-en="Notifications">اعلان‌ها</b><small data-fa="تلگرام پس از تکمیل سایت متصل می‌شود" data-en="Telegram will be connected later">تلگرام پس از تکمیل سایت متصل می‌شود</small></div></div>
+   <div class="card quick"><span class="qicon">♜</span><div><b data-fa="پنل مدیریت" data-en="Admin Control">پنل مدیریت</b><small data-fa="تنظیمات موتور و فیلترها" data-en="Engine and filter settings">تنظیمات موتور و فیلترها</small></div></div>
+  </div></div>
+ </section>
+ <section class="panel" id="analysis"><div class="panel-intro" data-fa="مرکز تحلیل چندلایه بازار برای کریپتو و فارکس. پس از اتصال داده معتبر، هر بخش با خروجی واقعی تکمیل خواهد شد." data-en="Multi-layer analysis workspace for crypto and forex. Each module will populate with verified outputs after data integration.">مرکز تحلیل چندلایه بازار برای کریپتو و فارکس. پس از اتصال داده معتبر، هر بخش با خروجی واقعی تکمیل خواهد شد.</div><div class="grid quick-grid panel-card"><div class="card"><h3>Trend Analysis</h3><div class="emptybox">در انتظار داده بازار</div></div><div class="card"><h3>Support & Resistance</h3><div class="emptybox">در انتظار داده بازار</div></div><div class="card"><h3>Candlestick Patterns</h3><div class="emptybox">در انتظار داده بازار</div></div><div class="card"><h3>Multi-Timeframe</h3><div class="emptybox">M1 · M5 · M15 · M30 · H1 · H4 · D1</div></div><div class="card"><h3>Buyer / Seller Strength</h3><div class="emptybox">در انتظار داده بازار</div></div><div class="card"><h3>False Breakout Detection</h3><div class="emptybox">در انتظار داده بازار</div></div></div></section>
+ <section class="panel" id="signals"><div class="emptybox panel-card"><b>LIVE SIGNALS</b>هیچ سیگنال زنده‌ای وجود ندارد. پس از اتصال قیمت و موتور تحلیل، فقط فرصت‌های تأییدشده نمایش داده می‌شوند.</div></section>
+ <section class="panel" id="history"><div class="emptybox panel-card"><b>SIGNAL HISTORY</b>تاریخچه هنوز خالی است. نتایج فقط پس از ثبت سیگنال‌های واقعی یا آزمایشیِ برچسب‌خورده ذخیره می‌شوند.</div></section>
+ <section class="panel" id="news"><div class="grid quick-grid panel-card"><div class="card"><h3>Federal Reserve</h3><div class="emptybox">منبع اخبار متصل نشده</div></div><div class="card"><h3>US Inflation / CPI</h3><div class="emptybox">منبع اخبار متصل نشده</div></div><div class="card"><h3>US Dollar Index · DXY</h3><div class="emptybox">منبع داده متصل نشده</div></div></div></section>
+ <section class="panel" id="performance"><div class="grid stats" id="verifiedPerformance" style="margin-top:14px"><article class="card"><div class="stat-top">کل سیگنال‌ها</div><div class="stat-value" id="perfTotal">—</div></article><article class="card"><div class="stat-top">موفق</div><div class="stat-value" id="perfWins">—</div></article><article class="card"><div class="stat-top">ناموفق</div><div class="stat-value" id="perfLosses">—</div></article><article class="card"><div class="stat-top">نرخ موفقیت واقعی</div><div class="stat-value" id="perfWinRate">—</div></article></div><div class="notice">نتایج بسته‌شده و P&amp;L تأییدشده هنوز در داده‌ها ثبت نمی‌شوند؛ بنابراین نرخ برد و سود/زیان واقعی عمداً محاسبه نشده است.</div><div class="grid stats panel-card"><div class="card"><div class="label">Total Signals</div><div class="stat-value">—</div><div class="stat-note">No verified history</div></div><div class="card"><div class="label">Win Rate</div><div class="stat-value">—</div><div class="stat-note">Not calculated</div></div><div class="card"><div class="label">Profit Factor</div><div class="stat-value">—</div><div class="stat-note">Not calculated</div></div><div class="card"><div class="label">Average R</div><div class="stat-value">—</div><div class="stat-note">Not calculated</div></div></div><div class="notice">آمار عملکرد تا زمانی که داده تاریخی معتبر و روش محاسبه مشخص نباشد، نمایش داده نمی‌شود.</div></section>
+ <section class="panel" id="notifications"><div class="rows"><div class="rowitem"><b>New Signal</b><span>Telegram — اتصال در مرحله بعد</span></div><div class="rowitem"><b>TP1 / TP2 / TP3</b><span>غیرفعال تا اتصال موتور</span></div><div class="rowitem"><b>Stop Loss Alert</b><span>غیرفعال تا اتصال موتور</span></div><div class="rowitem"><b>Trend Change Alert</b><span>غیرفعال تا اتصال موتور</span></div></div></section>
+ <section class="panel" id="settings"><div class="card panel-card"><h3 data-fa="تنظیمات عمومی" data-en="General settings">تنظیمات عمومی</h3><div class="formgrid"><label class="field"><span data-fa="زبان رابط" data-en="Interface language">زبان رابط</span><select id="languageSelect"><option value="fa">فارسی</option><option value="en">English</option></select></label><label class="field"><span data-fa="بازار پیش‌فرض" data-en="Default market">بازار پیش‌فرض</span><select><option>Crypto</option><option>Forex</option></select></label><label class="field"><span data-fa="تایم‌فریم پیش‌فرض" data-en="Default timeframe">تایم‌فریم پیش‌فرض</span><select><option>M15</option><option>M1</option><option>M5</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select></label><label class="field"><span data-fa="نوع اعلان" data-en="Notification type">نوع اعلان</span><select><option>Telegram (later)</option><option>In-app</option></select></label></div></div></section>
+ <section class="panel" id="monitor"><div class="rows"><div class="rowitem"><b>Application UI</b><span class="gold">Loaded</span></div><div class="rowitem"><b>Market Data Feed</b><span>Not connected</span></div><div class="rowitem"><b>AI Analysis Engine</b><span>Not connected</span></div><div class="rowitem"><b>Telegram Delivery</b><span>Not connected</span></div><div class="rowitem"><b>Last Price Update</b><span>—</span></div></div><div class="notice">وضعیت‌های بالا از اتصال واقعی سرویس‌ها گزارش می‌شوند؛ ظاهر آماده سایت به معنی فعال بودن موتور یا سرور نیست.</div></section>
+ <section class="panel" id="admin"><div class="card panel-card"><h3 data-fa="کنترل پنل مدیریت" data-en="Admin control panel">کنترل پنل مدیریت</h3><div class="notice warning">این کنترل‌ها فعلاً نمایشی و محلی هستند و هیچ موتور یا سروری را کنترل نمی‌کنند. فعال‌سازی واقعی پس از ساخت بخش امن سمت سرور انجام می‌شود.</div><div class="rows"><div class="toggle"><span data-fa="موتور AI" data-en="AI Engine">موتور AI</span><button class="local-toggle">خاموش</button></div><div class="toggle"><span data-fa="فیلتر سخت‌گیرانه سیگنال" data-en="Strict signal filter">فیلتر سخت‌گیرانه سیگنال</span><button class="local-toggle">روشن</button></div><div class="toggle"><span data-fa="اعلان تلگرام" data-en="Telegram notifications">اعلان تلگرام</span><button class="local-toggle">خاموش</button></div></div><div class="formgrid" style="margin-top:14px"><label class="field"><span data-fa="حداقل امتیاز سیگنال" data-en="Minimum signal score">حداقل امتیاز سیگنال</span><select><option>80 / 100</option><option>85 / 100</option><option>90 / 100</option><option>95 / 100</option></select></label><label class="field"><span data-fa="تایم‌فریم‌های تحلیل" data-en="Analysis timeframes">تایم‌فریم‌های تحلیل</span><select><option>All timeframes</option><option>M5 · M15 · H1 · H4</option><option>M15 · H1 · H4 · D1</option></select></label></div></div></section>
+ <section class="panel" id="scanner"><div class="card panel-card"><div class="card-title"><h3>Market Scanner · Toobit USDT-M</h3><span class="tag">PUBLIC DATA</span></div><div class="panel-intro">تمام قراردادهای فعال خطی USDT در Toobit؛ نه بازار اسپات، فارکس یا همه ارزهای جهان.</div><div class="grid stats" style="margin-top:14px"><article class="card"><div class="stat-top">قراردادهای فعال</div><div class="stat-value" id="scanAvailable">—</div></article><article class="card"><div class="stat-top">اسکن‌شده</div><div class="stat-value" id="scanScanned">—</div></article><article class="card"><div class="stat-top">تحلیل‌شده</div><div class="stat-value" id="scanAnalyzed">—</div></article><article class="card"><div class="stat-top">خطاها</div><div class="stat-value" id="scanFailed">—</div></article></div><div class="rows" id="scannerRows"><div class="emptybox">در انتظار داده اسکن بازار…</div></div></div></section>
+ <section class="panel" id="risk"><div class="card panel-card"><h3>Risk Management · Paper Framework</h3><div class="notice warning">مقادیر زیر فقط نمایشی هستند و هنوز به موتور یا حساب معاملاتی متصل نیستند.</div><div class="formgrid" style="margin-top:14px"><label class="field">ریسک فرضی هر معامله (%)<input type="number" min="0.1" max="2" step="0.1" value="0.5" id="riskPercent"></label><label class="field">حداکثر معاملات هم‌زمان<input type="number" min="1" max="5" value="2" id="riskOpen"></label><label class="field">حداقل نسبت ریسک به بازده<select id="riskRR"><option value="1.5">1 : 1.5</option><option value="2" selected>1 : 2</option><option value="3">1 : 3</option></select></label><label class="field">حداکثر افت فرضی روزانه (%)<input type="number" min="0.5" max="3" step="0.5" value="1.5" id="riskDrawdown"></label></div><div class="notice" id="riskSummary">تنظیمات نمایشی؛ هنوز در موتور تحلیل اعمال نشده‌اند.</div></div></section>
+ <section class="panel" id="calendar"><div class="card panel-card"><div class="card-title"><h3>Economic Calendar</h3><span class="tag">FEED OFFLINE</span></div><div class="emptybox"><b>تقویم اقتصادی هنوز متصل نیست</b>برای جلوگیری از نمایش خبر ساختگی، رویدادی نشان داده نمی‌شود. پس از اتصال API معتبر، زمان، ارز، اهمیت و نتیجه خبر نمایش داده خواهد شد.</div></div></section>
+ <section class="panel" id="strategies"><div class="card panel-card"><h3>30 Strategy Confirmation Engine</h3><div class="panel-intro">هر ۳۰ مورد جداگانه ارزیابی می‌شوند. روش‌های SMC، Order Block، واگرایی و ساختار بازار در این نسخه الگوریتم‌های قاعده‌محور تقریبی هستند؛ مدل AI آموزش‌دیده نیست.</div><div class="grid stats" style="margin-top:14px"><article class="card"><div class="stat-top">قابل ارزیابی</div><div class="stat-value" id="strategyValid">—</div></article><article class="card"><div class="stat-top">تأیید هم‌جهت</div><div class="stat-value" id="strategyAgree">—</div></article><article class="card"><div class="stat-top">گروه‌های تأییدکننده</div><div class="stat-value" id="strategyGroups">—</div></article><article class="card"><div class="stat-top">امتیاز توافق</div><div class="stat-value" id="strategyScore">—</div></article></div><div class="notice warning" id="strategyGate">فیلتر اخبار اقتصادی هنوز منبع معتبر ندارد؛ تا اتصال آن، تمام سیگنال‌ها مسدود می‌مانند.</div><div class="rows" id="strategyRows"><div class="rowitem strategy-item" data-strategy="01"><b>01. EMA 20 / EMA 50 <small>· روند</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="02"><b>02. EMA 50 / EMA 200 <small>· روند</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="03"><b>03. SMA Trend Analysis <small>· روند</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="04"><b>04. Supertrend <small>· روند</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="05"><b>05. ADX Trend Strength <small>· روند</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="06"><b>06. RSI <small>· مومنتوم</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="07"><b>07. MACD <small>· مومنتوم</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="08"><b>08. Stochastic RSI <small>· مومنتوم</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="09"><b>09. CCI <small>· مومنتوم</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="10"><b>10. Momentum Indicator <small>· مومنتوم</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="11"><b>11. Smart Money Concepts <small>· ساختار</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="12"><b>12. Order Block <small>· ساختار</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="13"><b>13. Fair Value Gap <small>· ساختار</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="14"><b>14. Liquidity Sweep <small>· ساختار</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="15"><b>15. Break of Structure <small>· ساختار</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="16"><b>16. Change of Character <small>· ساختار</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="17"><b>17. VWAP <small>· حجم/نوسان</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="18"><b>18. Volume Profile <small>· حجم/نوسان</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="19"><b>19. On Balance Volume <small>· حجم/نوسان</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="20"><b>20. Bollinger Bands <small>· حجم/نوسان</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="21"><b>21. ATR Volatility <small>· حجم/نوسان</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="22"><b>22. Fibonacci Retracement <small>· تکنیکال</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="23"><b>23. Fibonacci Extension <small>· تکنیکال</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="24"><b>24. Price Action <small>· تکنیکال</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="25"><b>25. Candlestick Patterns <small>· تکنیکال</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="26"><b>26. Support and Resistance <small>· تکنیکال</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="27"><b>27. Multi-Timeframe Analysis <small>· نهایی</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="28"><b>28. Divergence Detection <small>· نهایی</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="29"><b>29. Breakout and Retest <small>· نهایی</small></b><span class="strategy-status">در انتظار ارزیابی</span></div><div class="rowitem strategy-item" data-strategy="30"><b>30. Economic News Filter <small>· نهایی</small></b><span class="strategy-status">در انتظار ارزیابی</span></div></div><div class="caption">شرط انتشار: حداقل ۲۰/۳۰ قابل ارزیابی، ۱۸ تأیید هم‌جهت، ۵ گروه، امتیاز ۸۵/۱۰۰ و R/R حداقل ۱:۲؛ تمام فیلترهای حیاتی باید تأیید شوند.</div></div></section>
+ <div class="footer">JAVANA TRADING INTELLIGENT<br>هوشمندی در تحلیل، دقت در سیگنال · ابزار تحلیل و اطلاع‌رسانی، بدون اجرای خودکار معامله</div>
+</main></div>
+<script>
+const labels={dashboard:['داشبورد اصلی','نمای کلی بازارهای کریپتو و فارکس، وضعیت سیستم و آخرین رویدادها.','Main Dashboard','Overview of crypto and forex markets, system health and recent activity.'],analysis:['تحلیل هوش مصنوعی','تحلیل چندلایه بازار و بررسی تایم‌فریم‌ها.','AI Analysis','Multi-layer market analysis and timeframe review.'],signals:['سیگنال‌های زنده','فقط سیگنال‌های تأییدشده پس از اتصال داده معتبر.','Live Signals','Only validated signals after a verified market-data connection.'],history:['تاریخچه سیگنال‌ها','سوابق، اهداف و نتایج ثبت‌شده.','Signal History','Recorded signals, targets and outcomes.'],news:['اخبار اقتصادی','رویدادهای کلان، فدرال رزرو و شاخص دلار.','Economic News','Macro events, Federal Reserve updates and the dollar index.'],performance:['آمار عملکرد','گزارش عملکرد بر اساس تاریخچه معتبر.','Performance','Performance reports based on verified history.'],notifications:['اعلان‌ها','مدیریت هشدارهای سیستم و اتصال تلگرام در مرحله بعد.','Notifications','System alerts and Telegram connection in a later stage.'],settings:['تنظیمات','زبان، بازار و تنظیمات نمایش.','Settings','Language, market and display preferences.'],monitor:['مانیتورینگ سیستم','وضعیت سلامت اجزای سامانه.','System Monitor','Health status of system components.'],admin:['پنل مدیریت اختصاصی','تنظیمات کنترلی موتور و فیلترها.','Admin Control Panel','Engine and signal-filter controls.']};
+labels.scanner=['اسکنر بازار','بررسی تمام قراردادهای فعال USDT-M در داده منتشرشده.','Market Scanner','Scan all active USDT-M contracts in the published snapshot.'];
+labels.risk=['مدیریت ریسک','چارچوب ریسک آزمایشی؛ این تنظیمات سفارش واقعی اجرا نمی‌کنند.','Risk Management','Paper risk framework; these settings do not place live orders.'];
+labels.calendar=['تقویم اقتصادی','رویدادها تا اتصال منبع معتبر نمایش داده نمی‌شوند.','Economic Calendar','Events remain hidden until a verified feed is connected.'];
+labels.strategies=['مرکز استراتژی','قواعد فعلی موتور آزمایشی و وضعیت تأییدها.','Strategy Center','Current paper-engine rules and confirmation status.'];
+let lang='fa';
+function setPanel(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.panel===id));document.getElementById('pageTitle').textContent=labels[id][lang==='fa'?0:2]||id;document.getElementById('pageDesc').textContent=labels[id][lang==='fa'?1:3]||'';document.getElementById('crumb').textContent=labels[id][lang==='fa'?0:2]||id;window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-panel]');if(b)setPanel(b.dataset.panel)});
+document.getElementById('langBtn').addEventListener('click',()=>setLang(lang==='fa'?'en':'fa'));
+document.getElementById('languageSelect').addEventListener('change',e=>setLang(e.target.value));
+function setLang(next){lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.querySelectorAll('[data-fa]').forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.fa});document.getElementById('languageSelect').value=lang;const active=document.querySelector('.nav button.active');if(active)setPanel(active.dataset.panel)}
+document.querySelectorAll('.market-switch button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.market-switch button').forEach(x=>x.classList.toggle('active',x===b))}));
+document.querySelectorAll('.tf button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tf button').forEach(x=>x.classList.toggle('active',x===b))}));
+document.querySelectorAll('.local-toggle').forEach(b=>b.addEventListener('click',()=>{b.textContent=b.textContent.trim()==='روشن'?'خاموش':b.textContent.trim()==='خاموش'?'روشن':b.textContent.trim()==='On'?'Off':'On'}));
+</script>
+
+<style id="javana-button-contrast-fix">
+/* Keep every button readable in normal, hover, focus, pressed and selected states */
+button, button:visited {
+  color:#fff !important;
+  background-color:#26352d !important;
+  border:1px solid #b99735 !important;
+  opacity:1 !important;
+  -webkit-text-fill-color:#fff !important;
+}
+button:hover, button:focus, button:focus-visible, button:active,
+button.active, .nav button.active, .nav button:hover,
+.market-switch button.active, .tf button.active,
+.toggle button:hover, .toggle button:focus {
+  color:#fff !important;
+  background:#765d19 !important;
+  background-image:linear-gradient(135deg,#8a6b1b,#59450f) !important;
+  border-color:#e2c45b !important;
+  -webkit-text-fill-color:#fff !important;
+  outline:2px solid rgba(226,196,91,.35) !important;
+  outline-offset:1px;
+}
+.nav button:not(.active) { background:#1a2821 !important; color:#fff !important; }
+.market-switch button:not(.active), .tf button:not(.active) {
+  background:#1a2821 !important; color:#fff !important;
+}
+button span, button .ico { color:#fff !important; -webkit-text-fill-color:#fff !important; }
+</style>
+
+
+<style>
+.live-signal{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#11130f}
+.live-signal .side-buy{color:#4bc48a}.live-signal .side-sell{color:#e56f6f}
+.live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.live-grid span{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}.live-grid b{font-size:11px}
+.feed-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:10px}
+@media(max-width:600px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>
+(function(){
+ const $=s=>document.querySelector(s);
+ const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:8});
+ const when=s=>s?new Date(s).toLocaleString('fa-IR'):'—';
+ let analysis=null, history=[];
+ const msg=(el,txt)=>{if(el)el.textContent=txt};
+ function renderMarkets(){
+   const box=$('#marketList'); if(!box)return; box.innerHTML='';
+   const markets=(analysis&&analysis.markets)||[];
+   if(!markets.length){msg($('#feedSummary'),'هنوز داده‌ای از موتور بازار دریافت نشده؛ اجرای موفق Workflow لازم است.');return;}
+   msg($('#feedSummary'),'آخرین به‌روزرسانی: '+when(analysis.updated_at)+' · کل قراردادهای فعال: '+analysis.symbols_available+' · اسکن‌شده: '+analysis.symbols_scanned+' · تحلیل‌شده: '+(analysis.symbols_analyzed??'—')+' · خطا: '+(analysis.symbols_failed??'—'));
+   markets.forEach(m=>{
+     const row=document.createElement('div');row.className='feed-row';
+     const a=document.createElement('b');a.textContent=m.symbol;
+     const b=document.createElement('span');b.textContent=fmt(m.price)+' · '+Number(m.change_24h).toFixed(2)+'%';
+     b.style.color=Number(m.change_24h)>=0?'#4bc48a':'#e56f6f';
+     row.append(a,b);box.append(row);
+   });
+ }
+ function signalCard(s){
+   const d=document.createElement('article');d.className='live-signal';
+   const head=document.createElement('div');head.innerHTML='<b></b> <span></span>';
+   head.querySelector('b').textContent=s.symbol;
+   const side=head.querySelector('span');side.textContent=s.side+' · '+(s.status||'APPROVED')+' · PAPER';side.className=s.side==='BUY'?'side-buy':'side-sell';
+   d.append(head);
+   const grid=document.createElement('div');grid.className='live-grid';
+   [['ورود',s.entry],['حد ضرر',s.sl],['هدف ۱',s.tp1],['هدف ۲',s.tp2],['هدف ۳',s.tp3],['R/R','1:'+s.risk_reward],['تأییدها',(s.confirmations||0)+'/'+(s.valid_strategies||30)],['امتیاز توافق',(s.ai_score||0)+'/100']].forEach(([k,v])=>{
+     const cell=document.createElement('div'),label=document.createElement('span'),value=document.createElement('b');
+     label.textContent=k;value.textContent=fmt(v);cell.append(label,value);grid.append(cell);
+   });
+   const foot=document.createElement('p');foot.className='stat-note';foot.textContent='زمان: '+when(s.created_at)+' · جهت مستقیم؛ بدون معکوس‌سازی';
+   d.append(grid,foot);return d;
+ }
+ function renderSignals(){
+   const all=history.slice().reverse();
+   const latest=all[0];
+   const latestBox=$('.signal-empty');
+   if(latestBox){
+     latestBox.innerHTML='';
+     if(latest){latestBox.append(signalCard(latest));}
+     else {const p=document.createElement('p');p.textContent='هنوز فرصت منطبق با تمام فیلترها پیدا نشده است.';latestBox.append(p);}
+   }
+   ['signals','history'].forEach(id=>{
+     const section=$('#'+id);if(!section)return;section.innerHTML='';
+     const title=document.createElement('div');title.className='notice';
+     title.textContent='فقط سیگنال آزمایشی (Paper) · جهت مستقیم BUY/SELL · بدون سفارش واقعی';
+     section.append(title);
+     if(!all.length){const empty=document.createElement('div');empty.className='emptybox panel-card';empty.textContent='هنوز سیگنالی با تمام شروط استراتژی ثبت نشده است.';section.append(empty);}
+     all.slice(0,id==='signals'?20:100).forEach(s=>section.append(signalCard(s)));
+   });
+ }
+ function updatePanels(){
+   const stats=document.querySelectorAll('#dashboard .stats .stat-value');
+   if(stats[0])stats[0].textContent=analysis?.markets?.[0]?fmt(analysis.markets[0].price):'—';
+   if(stats[1])stats[1].textContent=analysis?.status==='OK'?'متصل':'نامشخص';
+   if(stats[2])stats[2].textContent=String(history.length);
+   if(stats[3])stats[3].textContent=analysis?.status==='OK'?'فعال · Paper':'در انتظار داده';
+   const note=$('.notice');if(note)note.textContent='منبع: Toobit عمومی · حالت: تحلیل آزمایشی با جهت مستقیم · آخرین اسکن: '+when(analysis?.updated_at)+' · Forex/XAUUSD هنوز به منبع قیمت متصل نیست.';
+   const perf=$('#performance .stats');
+   if(perf){const vals=perf.querySelectorAll('.stat-value');if(vals[0])vals[0].textContent=history.length; if(vals[1])vals[1].textContent='محاسبه نشده';}
+   const monitor=$('#monitor .rows');
+   if(monitor){const spans=monitor.querySelectorAll('.rowitem span');if(spans[1])spans[1].textContent=analysis?.status||'No data';if(spans[2])spans[2].textContent='Forward paper engine';if(spans[4])spans[4].textContent=when(analysis?.updated_at);}
+   const analysisIntro=$('#analysis .panel-intro');
+   if(analysisIntro)analysisIntro.textContent='موتور جهت مستقیم روی داده عمومی قراردادهای USDT-M در تایم‌فریم‌های 5m، 15m و 1h اجرا می‌شود. این خروجی آزمایشی است و مدل هوش مصنوعی یا تضمین سود نیست.';
+ }
+ async function refresh(){
+   try{
+     const [a,h]=await Promise.all([
+       fetch('./data/analysis.json?ts='+Date.now(),{cache:'no-store'}),
+       fetch('./data/signals.json?ts='+Date.now(),{cache:'no-store'})
+     ]);
+     if(!a.ok)throw new Error('Analysis snapshot not published');
+     analysis=await a.json();
+     history=h.ok?((await h.json()).signals||[]):[];
+     renderMarkets();renderSignals();updatePanels();
+   }catch(e){
+     msg($('#feedSummary'),'داده هنوز منتشر نشده است؛ Workflow باید حداقل یک‌بار با موفقیت اجرا شود.');
+   }
+ }
+ document.querySelectorAll('.market-switch button').forEach(btn=>btn.addEventListener('click',()=>{
+   if(btn.dataset.market==='forex'){
+     msg($('#feedSummary'),'منبع قیمت فارکس و XAUUSD هنوز متصل نیست؛ در این بخش هیچ قیمت یا سیگنال ساختگی نشان داده نمی‌شود.');
+     const list=$('#marketList');if(list)list.innerHTML='';
+   }else{renderMarkets();}
+ }));
+ refresh();setInterval(refresh,60000);
+})();
+</script>
+
+<script id="javana-intelligent-panels-js">(function(){const $=id=>document.getElementById(id);function fill(id,v){const e=$(id);if(e)e.textContent=v==null?'—':String(v)}function render(a){fill('scanAvailable',a.symbols_available);fill('scanScanned',a.symbols_scanned);fill('scanAnalyzed',a.symbols_analyzed);fill('scanFailed',a.symbols_failed);const ev=(a.strategy_audit||[]).filter(x=>x.strategies&&x.strategies.length).slice(-1)[0];if(ev){fill('strategyValid',(ev.valid_strategies||0)+'/30');fill('strategyAgree',(ev.confirmations||0)+'/30');fill('strategyGroups',(ev.confirmation_groups||0)+'/6');fill('strategyScore',(ev.score||0)+'/100');const gate=$('strategyGate');if(gate)gate.textContent='وضعیت: '+ev.status+' · '+(ev.reason||'')+' · فیلتر اخبار: مسدود';(ev.strategies||[]).forEach(x=>{const row=document.querySelector('[data-strategy="'+x.id+'"]');if(row){const state=row.querySelector('.strategy-status');if(state)state.textContent=!x.available?'غیرقابل ارزیابی'+(x.blocking?' · مسدودکننده':''):x.side+' · بررسی شد';}});}const rows=$('scannerRows');if(!rows)return;rows.innerHTML='';(a.markets||[]).forEach(m=>{const r=document.createElement('div');r.className='feed-row';const s=document.createElement('b'),p=document.createElement('span'),c=document.createElement('span');s.textContent=m.symbol;p.textContent=Number(m.price).toLocaleString('en-US',{maximumFractionDigits:8});c.textContent=(Number(m.change_24h)>=0?'+':'')+Number(m.change_24h||0).toFixed(2)+'%';c.style.color=Number(m.change_24h)>=0?'#4bc48a':'#e56f6f';r.append(s,p,c);rows.append(r)});if(!(a.markets||[]).length)rows.innerHTML='<div class="emptybox">داده‌ای برای نمایش وجود ندارد.</div>'}const oldFetch=window.fetch;window.fetch=async function(){const res=await oldFetch.apply(this,arguments);try{if(String(arguments[0]).includes('analysis.json')&&res.ok)render(await res.clone().json())}catch(e){}return res};['riskPercent','riskOpen','riskRR','riskDrawdown'].forEach(id=>{const e=$(id);if(e)e.addEventListener('input',()=>{const s=$('riskSummary');if(s)s.textContent='ریسک نمایشی: '+$('riskPercent').value+'% · معاملات هم‌زمان: '+$('riskOpen').value+' · حداقل R/R: 1:'+ $('riskRR').value+' · افت روزانه: '+$('riskDrawdown').value+'%. هنوز به موتور متصل نیست.'})})})();</script></body></html>

@@ -1,0 +1,10 @@
+import test from"node:test";import assert from"node:assert/strict";import{analyzeMarket,evaluateStrategies}from"../engine/confirmation/engine.js";import type{Candle}from"../engine/types.js";
+const sample=(n=260):Candle[]=>Array.from({length:n},(_,i)=>{const close=100+i*.12+Math.sin(i/5);return{time:Math.floor(Date.now()/1000)-(n-i-1)*300,open:close-.1,high:close+.4,low:close-.4,close,volume:1000+i*3}});
+test("exactly 30 strategy slots",()=>assert.equal(evaluateStrategies(sample()).length,30));
+test("news filter is critical and closed by default",()=>{const n=evaluateStrategies(sample()).find(x=>x.id==="30");assert.equal(n?.available,false);assert.equal(n?.criticalBlocker,true)});
+test("cannot approve without news provider",()=>{const a=analyzeMarket("EUR/USD","5min",sample(),{newsClear:false});assert.notEqual(a.status,"APPROVED");assert.ok(a.reasons.some(x=>x.includes("Critical news filter")))});
+test("stale data is insufficient",()=>assert.equal(analyzeMarket("EUR/USD","5min",sample().map(x=>({...x,time:x.time-10000}))).status,"INSUFFICIENT DATA"));
+test("short history is insufficient",()=>assert.equal(analyzeMarket("BTC/USD","5min",sample(80)).status,"INSUFFICIENT DATA"));
+test("daily candles use timeframe-aware freshness instead of a 3-minute cutoff",()=>{const c=sample().map((x,i)=>({...x,time:Math.floor(Date.now()/1000)-(209-i)*86400}));const now=c.at(-1)!.time+3600;const a=analyzeMarket("BTC/USD","1day",c,{now});assert.notEqual(a.status,"INSUFFICIENT DATA")});
+test("rejects malformed OHLC candles",()=>{const c=sample();c[c.length-1]={...c.at(-1)!,low:c.at(-1)!.close+1};assert.equal(analyzeMarket("BTC/USD","5min",c).status,"INSUFFICIENT DATA")});
+test("rejects out-of-order candle timestamps",()=>{const c=sample();c[c.length-1]={...c.at(-1)!,time:c.at(-2)!.time};assert.equal(analyzeMarket("BTC/USD","5min",c).status,"INSUFFICIENT DATA")});
