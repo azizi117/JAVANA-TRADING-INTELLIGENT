@@ -48,9 +48,9 @@ export async function persistAnalysis(result: AnalysisResult, candles: Candle[])
         .update([result.symbol, result.timeframe, result.side, result.entry, result.stopLoss, candles.at(-1)?.time ?? "no-candle-time"].join("|"))
         .digest("hex");
       const inserted = await client.query(
-        "INSERT INTO signals(market_id,side,timeframe,entry,stop_loss,tp1,tp2,tp3,rr,score,status,reason,dedupe_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'PAPER_APPROVED',$11,$12) ON CONFLICT(dedupe_key) DO NOTHING RETURNING id",
+        "INSERT INTO signals(market_id,side,timeframe,entry,stop_loss,tp1,tp2,tp3,tp4,tp5,rr,score,status,reason,dedupe_key) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'PAPER_APPROVED',$13,$14) ON CONFLICT(dedupe_key) DO NOTHING RETURNING id",
         [marketId, result.side, result.timeframe, result.entry, result.stopLoss,
-          result.takeProfits[0], result.takeProfits[1], result.takeProfits[2],
+          result.takeProfits[0], result.takeProfits[1], result.takeProfits[2], result.takeProfits[3], result.takeProfits[4],
           result.riskReward, result.score, JSON.stringify(result.reasons), dedupeKey]
       );
       const signalId = inserted.rows[0]?.id;
