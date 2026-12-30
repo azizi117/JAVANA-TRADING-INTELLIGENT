@@ -25,6 +25,10 @@ const intervals: Record<string, string> = {
   "1min": "1m", "5min": "5m", "15min": "15m", "30min": "30m",
   "1h": "1h", "4h": "4h", "1day": "1d"
 };
+const intervalMilliseconds: Record<string, number> = {
+  "1min": 60_000, "5min": 300_000, "15min": 900_000, "30min": 1_800_000,
+  "1h": 3_600_000, "4h": 14_400_000, "1day": 86_400_000
+};
 
 export class ToobitFuturesClient {
   constructor(private base = process.env.TOOBIT_API_BASE_URL ?? "https://api.toobit.com") {}
@@ -63,8 +67,15 @@ export class ToobitFuturesClient {
     }
     const interval = intervals[timeframe];
     if (!interval) throw new ToobitMarketDataError("Unsupported Toobit timeframe", "INVALID_TIMEFRAME");
+    const boundedLimit = Math.min(Math.max(limit, 50), 1000);
+    // Toobit returns only the newest candle when both time bounds are omitted,
+    // even if limit is larger. Request an explicit historical window so the
+    // analysis engine receives the full indicator warm-up dataset.
+    const endTime = Date.now();
+    const startTime = endTime - intervalMilliseconds[timeframe] * boundedLimit;
     const raw = await this.get("/quote/v1/klines", {
-      symbol: symbol.toUpperCase(), interval, limit: String(Math.min(Math.max(limit, 50), 1000))
+      symbol: symbol.toUpperCase(), interval,
+      startTime: String(startTime), endTime: String(endTime), limit: String(boundedLimit)
     });
     if (!Array.isArray(raw)) throw new ToobitMarketDataError("Toobit returned an invalid candle payload", "TOOBIT_INVALID_CANDLES");
     const parsed: Candle[] = raw.flatMap((row): Candle[] => {
