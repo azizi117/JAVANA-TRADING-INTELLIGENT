@@ -52,29 +52,6 @@ app.get("/", healthHandler);
 app.get("/health", healthHandler);
 app.get("/api/health", healthHandler);
 
-/* previous health handler removed */
-/*
-app.get("/api/health", async (_q, r) => {
-  let database: "connected" | "not_configured" | "unavailable" = "not_configured";
-  if (pool) {
-    try { await pool.query("SELECT 1"); database = "connected"; }
-    catch { database = "unavailable"; }
-  }
-  const ready = database === "connected";
-  // Liveness must remain healthy while optional dependencies recover; report DB readiness separately.
-  r.status(200).json({
-    ok: true,
-    ready,
-    service: "JAVANA TRADING INTELLIGENT",
-    mode: "PAPER_ONLY",
-    marketDataProvider: "TOOBIT_USDT_M_FUTURES",
-    marketDataPublicApi: true,
-    database,
-    time: new Date().toISOString()
-  });
-});
-*/
-
 app.get("/api/markets", async (_q, r, n) => {
   try { r.json({ source: "Toobit USDT-M Futures", markets: await market.markets() }); }
   catch (e) { n(e); }
