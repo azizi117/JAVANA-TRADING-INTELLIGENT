@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 type Audit={id:string;name:string;group:string;side:string;available:boolean;reason:string};
 type Analysis={status:string;symbol:string;timeframe:string;side:string;score:number;confirmations:number;groupsConfirmed:number;reasons:string[];strategies?:Audit[]};
 type Market={symbol:string;underlying:string;quoteAsset:string;status:string};
-const API=import.meta.env.VITE_API_BASE_URL??"http://localhost:10000/api";
+const API=import.meta.env.VITE_API_BASE_URL??"https://javana-api.onrender.com/api";
 const pages=["داشبورد","سیگنال‌های زنده","اسکن بازار","تحلیل هوشمند","مرکز استراتژی‌ها","تاریخچه سیگنال‌ها","عملکرد","مدیریت ریسک","تقویم اقتصادی","دیده‌بان بازار","تنظیمات","درباره پروژه"];
 const timeframes=[["1min","۱ دقیقه"],["5min","۵ دقیقه"],["15min","۱۵ دقیقه"],["30min","۳۰ دقیقه"],["1h","۱ ساعت"],["4h","۴ ساعت"],["1day","روزانه"]];
 const statusFa=(s:string)=>({"WAITING FOR TOOBIT DATA":"در انتظار داده بازار توبیت","APPROVED":"تأیید شده","REJECTED":"رد شده","BLOCKED":"مسدود","NO_SIGNAL":"بدون سیگنال","PENDING":"در انتظار"}[s]??s);
