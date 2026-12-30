@@ -28,6 +28,32 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "32kb" }));
 
+// Root and short health aliases make the deployed API easy to verify in a browser.
+const healthHandler = async (_q: express.Request, r: express.Response) => {
+  let database: "connected" | "not_configured" | "unavailable" = "not_configured";
+  if (pool) {
+    try { await pool.query("SELECT 1"); database = "connected"; }
+    catch { database = "unavailable"; }
+  }
+  const ready = database === "connected";
+  r.status(200).json({
+    ok: true,
+    ready,
+    service: "JAVANA TRADING INTELLIGENT",
+    mode: "PAPER_ONLY",
+    marketDataProvider: "TOOBIT_USDT_M_FUTURES",
+    marketDataPublicApi: true,
+    database,
+    endpoints: ["/api/health", "/health", "/api/markets", "/api/analysis/:symbol"],
+    time: new Date().toISOString()
+  });
+};
+app.get("/", healthHandler);
+app.get("/health", healthHandler);
+app.get("/api/health", healthHandler);
+
+/* previous health handler removed */
+/*
 app.get("/api/health", async (_q, r) => {
   let database: "connected" | "not_configured" | "unavailable" = "not_configured";
   if (pool) {
@@ -47,6 +73,7 @@ app.get("/api/health", async (_q, r) => {
     time: new Date().toISOString()
   });
 });
+*/
 
 app.get("/api/markets", async (_q, r, n) => {
   try { r.json({ source: "Toobit USDT-M Futures", markets: await market.markets() }); }
